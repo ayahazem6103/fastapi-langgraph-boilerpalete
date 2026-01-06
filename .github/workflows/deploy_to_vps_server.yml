@@ -1,0 +1,59 @@
+name: Deploy on VPS
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    if: false
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+
+      - name: setup SSH key
+        run: |
+            mkdir -p ~/.ssh
+            
+            if ! echo "${{ secrets.VPS_SSH_KEY }}" | base64 -d > ~/.ssh/id_rsa; then
+              echo "ERROR: base64 decoding failed"
+              exit 1
+            fi
+            echo "Decoded. File info:"
+            ls -l ~/.ssh/id_rsa
+            head -n 5 ~/.ssh/id_rsa
+            chmod 600 ~/.ssh/id_rsa
+            if ! ssh-keyscan -H ${{ secrets.VPS_HOST }} >> ~/.ssh/known_hosts; then
+              echo "ERROR: ssh-keyscan failed"
+              exit 1
+            fi
+
+      - name: Deploy on VPS
+        run: |
+          ssh -T ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }} << 'EOF'
+          set -e
+
+          mkdir -p /root/fastapi-langgraph-boilerplate
+          cd /root/fastapi-langgraph-boilerplate
+
+          if [ ! -d ".git" ]; then
+              git clone git@github.com:ayahazem6103/fastapi-langgraph-boilerplate.git .
+          else
+              git checkout main
+              git pull origin main
+          fi
+
+          cd src
+          echo "EXAMPLE_ARG0=${{ secrets.EXAMPLE_ARG0 }}" > .env
+          echo "EXAMPLE_ARG1=${{ secrets.EXAMPLE_ARG1 }}" >> .env
+          
+
+          cd /root/fastapi-langgraph-boilerplate/docker/compose
+          
+          echo "EXAMPLE_ARG2=${{ secrets.EXAMPLE_ARG2 }}" > .env
+          echo "EXAMPLE_ARG3=${{ secrets.EXAMPLE_ARG3 }}" >> .env
+          docker compose -f compose.yml up --build -d
+
+          EOF

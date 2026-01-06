@@ -1,0 +1,18 @@
+services:
+  hana-ai-assistant:
+    build:
+      context: ../../
+      dockerfile: ./docker/agent/Dockerfile
+    container_name: hana-ai-assistant
+    ports:
+      - "8080:8080"
+    env_file:
+      - ../../backend/.env 
+    networks:
+      - backend
+    restart: always
+
+
+networks:
+  backend:
+

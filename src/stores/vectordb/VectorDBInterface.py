@@ -1,0 +1,56 @@
+from abc import ABC, abstractmethod
+from typing import Dict, List, Optional
+
+class VectorDBInterface(ABC):
+
+    @abstractmethod
+    def connect(self):
+        pass
+
+    @abstractmethod
+    def disconnect(self):
+        pass
+
+    @abstractmethod
+    def is_collection_existed(self, collection_name: str) -> bool:
+        pass
+
+    @abstractmethod
+    def list_all_collections(self) -> List:
+        pass
+
+    @abstractmethod
+    def get_collection_info(self, collection_name: str) -> dict:
+        pass
+
+    @abstractmethod
+    def delete_collection(self, collection_name: str) -> None | bool:
+        pass
+
+    @abstractmethod
+    def create_collection(
+        self, collection_name: str, 
+        embedding_size: int, do_reset: bool = False,
+        named_indecies: Optional[List[str]] = None
+    ) -> None | bool:
+        pass
+
+    @abstractmethod
+    def insert_one(
+        self, collection_name: str, text: str, vector: List[float] | Dict[str, List[float]],
+        metadata: Optional[dict] = None, record_id: Optional[str] = None
+    ) -> None | bool:
+        pass
+
+    @abstractmethod
+    def insert_many(
+        self, collection_name: str, texts: list, 
+        vectors: list, metadata: Optional[list] = None, 
+        record_ids: Optional[list] = None, batch_size: int = 50
+    ) -> bool | None:
+        pass
+
+    @abstractmethod
+    def search_by_vector(self, collection_name: str, vector: list, limit: int) -> list | None:
+        pass
+    

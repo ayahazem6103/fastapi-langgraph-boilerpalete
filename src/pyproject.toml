@@ -1,0 +1,9 @@
+[project]
+name = "my-awesome-package"
+version = "0.1.0"
+description = "A short description of my package"
+requires-python = ""
+dependencies = [
+    
+]
+
