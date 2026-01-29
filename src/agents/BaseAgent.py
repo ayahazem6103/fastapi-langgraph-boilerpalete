@@ -1,9 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, Dict, Optional, AsyncGenerator
-import aiosqlite
 from langgraph.graph import StateGraph
 from langgraph.checkpoint.memory import MemorySaver
-from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
 from langchain_core.runnables.config import RunnableConfig
 from helpers.config import get_settings, Settings
 from langgraph.checkpoint.base import BaseCheckpointSaver
@@ -30,10 +28,7 @@ class BaseAgent(ABC):
 
 
     async def get_checkpointer(self):
-        conn = await aiosqlite.connect(self.settings.SQLITE_DB_PATH)
-        checkpointer = AsyncSqliteSaver(conn)
-        await checkpointer.setup()
-        return checkpointer
+        pass
     
     async def compile(self):
         """

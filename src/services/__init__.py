@@ -1,1 +1,2 @@
-from .ChatService import ChatService
+from .BaseService import BaseService
+
