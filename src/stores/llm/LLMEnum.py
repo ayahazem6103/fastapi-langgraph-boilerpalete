@@ -10,7 +10,7 @@ class OllamaCloudEnums(Enum):
     URL = "https://ollama.com"
     
     
-class MessageTypeEnum(Enum):
+class MessageSender(Enum):
     USER = "USER"
     AI = "AI"
     SYSTEM = "SYSTEM"

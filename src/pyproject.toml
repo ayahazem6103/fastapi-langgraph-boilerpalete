@@ -14,5 +14,6 @@ dependencies = [
     "loguru>=0.7.3",
     "pydantic>=2.12.5",
     "pydantic-settings>=2.12.0",
+    "streamingjson>=0.0.5",
 ]
 

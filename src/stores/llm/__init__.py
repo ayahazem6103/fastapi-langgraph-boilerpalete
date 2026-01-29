@@ -1,6 +1,6 @@
 from .LLMEnum import(
     LLMEnum, 
-    MessageTypeEnum, GoogleGeminiModelEnums,
+    MessageSender, GoogleGeminiModelEnums,
     OllamaCloudEnums, OllamaCloudModelEnums,
     OpenAIModelEnums
 ) 
